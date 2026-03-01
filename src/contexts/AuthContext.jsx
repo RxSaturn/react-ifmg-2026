@@ -1,7 +1,7 @@
 import { createContext, useState, useEffect } from "react";
 import AuthService from "../services/auth/AuthService";
 
-const AuthContext = createContext();
+export const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
   // Dados do usuário (ex: nome, id)
@@ -13,14 +13,20 @@ export const AuthProvider = ({ children }) => {
   useEffect(() => {
     const checkSession = async () => {
       try {
+        // Tenta o refresh. Se não houver cookie, o axios joga o erro para o CATCH
         await AuthService.refresh();
-        setUser({ loggedIn: true }); // Aqui você poderia buscar os dados reais do perfil
+        setUser({ loggedIn: true });
       } catch (err) {
+        // O erro 401 do console cai aqui.
+        // É essencial setar o usuário como null para sair do estado de espera
         setUser(null);
       } finally {
+        // ESTA LINHA É A MAIS IMPORTANTE:
+        // Ela precisa rodar tanto no sucesso quanto no erro para sumir o "Carregando"
         setLoading(false);
       }
     };
+
     checkSession();
   }, []);
 
@@ -30,9 +36,16 @@ export const AuthProvider = ({ children }) => {
   };
 
   const logout = async () => {
-    await AuthService.logout();
-    setUser(null); // Limpa o estado e redireciona
-    window.location.href = "/login";
+    try {
+      // 1. Limpamos o estado PRIMEIRO.
+      // Isso faz o ProtectedRoute redirecionar e desmontar componentes que usam a API.
+      setUser(null);
+
+      // 2. Avisamos o backend (opcional, já que o usuário já "saiu" no front)
+      await AuthService.logout();
+    } catch (err) {
+      console.error("Erro ao limpar sessão no servidor");
+    }
   };
 
   return (

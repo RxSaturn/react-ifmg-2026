@@ -1,0 +1,46 @@
+import { createBrowserRouter, Navigate } from "react-router-dom";
+import Login from "../pages/Login";
+import ListProducts from "../pages/ListProducts";
+import Profile from "../pages/ProfileUser";
+import MainLayout from "../pages/MainLayout";
+import ProtectedRoute from "../components/ProtectedRoute";
+
+// Definimos o roteador como um objeto
+const router = createBrowserRouter([
+  {
+    //Redirecionamento / -> LOGIN
+    path: "/",
+    element: <Navigate to="/login" replace />,
+  },
+  {
+    path: "/login",
+    element: <Login />,
+  },
+  {
+    path: "*",
+    element: <Navigate to="/" replace />,
+  },
+  {
+    // O ProtectedRoute age como o "guarda" para todas as rotas filhas
+    // Nível 1: Segurança
+    element: <ProtectedRoute />,
+    children: [
+      {
+        // Nível 2: Aparência (Layout)
+        element: <MainLayout />,
+        children: [
+          {
+            path: "/products",
+            element: <ListProducts />,
+          },
+          {
+            path: "/profile",
+            element: <Profile />,
+          },
+        ],
+      },
+    ],
+  },
+]);
+
+export default router;

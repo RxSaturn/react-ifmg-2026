@@ -24,7 +24,11 @@ api.interceptors.response.use(
   async (error) => {
     const originalRequest = error.config;
     // 1. Verificamos se o erro é 401 e se já não tentamos renovar esse token antes (para evitar loop infinito)
-    if (error.response?.status === 401 && !originalRequest._retry) {
+    if (
+      error.response?.status === 401 &&
+      !originalRequest._retry &&
+      !originalRequest.url.includes("/auth/") // Bloqueia tentativas automáticas em qualquer rota de auth
+    ) {
       originalRequest._retry = true;
       try {
         // 2. Chamamos a rota de refresh que criamos no backend
