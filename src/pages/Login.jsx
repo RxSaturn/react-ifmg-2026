@@ -19,7 +19,7 @@ const Login = () => {
   });
 
   // Se o AuthProvider ainda estiver checando o cookie, não mostramos nada
-  if (loading) return <div>Carregando... Aguarde...</div>;
+  if (loading) return <div>Carregando... Aguarde um pouco...</div>;
 
   // REDIRECIONAMENTO AUTOMÁTICO:
   // Se o usuário já estiver logado e tentar acessar /login,
