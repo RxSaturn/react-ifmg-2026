@@ -4,7 +4,7 @@ import ListProducts from "../pages/ListProducts";
 import Profile from "../pages/ProfileUser";
 import MainLayout from "../pages/MainLayout";
 import ProtectedRoute from "../components/ProtectedRoute";
-
+import ProductDetail from "../pages/ProductDetail";
 // Definimos o roteador como um objeto
 const router = createBrowserRouter([
   {
@@ -32,6 +32,10 @@ const router = createBrowserRouter([
           {
             path: "/products",
             element: <ListProducts />,
+          },
+          {
+            path: "/products/:id",
+            element: <ProductDetail />,
           },
           {
             path: "/profile",
