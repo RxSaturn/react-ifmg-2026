@@ -18,11 +18,13 @@ const ListProducts = () => {
     <div>
       <h1>Catálogo de serviços</h1>
       {products?.map((p) => (
-        <h6>
+        <div key={p.id}>
           <Link to={`/products/${p.id}`}>
-            <h6>{products.title}</h6>
+            <h6>
+              {p.title} - $ {p.price}
+            </h6>
           </Link>
-        </h6>
+        </div>
       ))}
     </div>
   );
