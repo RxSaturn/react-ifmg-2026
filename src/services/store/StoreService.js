@@ -1,4 +1,4 @@
-import fakeStoreApi from "./ApiExterna";
+import fakeStoreApi from "./ApiFakeStore";
 
 const StoreService = {
   getAll: async () => {

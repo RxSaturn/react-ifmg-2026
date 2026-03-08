@@ -1,4 +1,4 @@
-import api from "./ApiLocal";
+import api from "./ApiAuth";
 
 const AuthService = {
   // Envia usuário/senha e o backend responde com Cookies HttpOnly
