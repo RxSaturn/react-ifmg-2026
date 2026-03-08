@@ -17,9 +17,12 @@ export const AuthProvider = ({ children }) => {
         await AuthService.refresh();
         setUser({ loggedIn: true });
       } catch (err) {
-        // O erro 401 do console cai aqui.
-        // É essencial setar o usuário como null para sair do estado de espera
-        setUser(null);
+        if (err.response?.status === 401) {
+          // O erro 401 do console cai aqui.
+          // É essencial setar o usuário como null para sair do estado de espera
+          setUser(null); // Só desloga se for falta de autorização no SEU backend
+        }
+        // Se for erro da FakeStore ou erro de rede, não fazemos nada!
       } finally {
         // ESTA LINHA É A MAIS IMPORTANTE:
         // Ela precisa rodar tanto no sucesso quanto no erro para sumir o "Carregando"
