@@ -5,7 +5,7 @@ export const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
   // Dados do usuário (ex: nome, id)
-  const [user, setUser] = useState(null);
+  const [user, setUser] = useState(undefined); //Alterado
   // Evita flash de tela de login
   const [loading, setLoading] = useState(true);
 
@@ -14,13 +14,18 @@ export const AuthProvider = ({ children }) => {
     const checkSession = async () => {
       try {
         // Tenta o refresh. Se não houver cookie, o axios joga o erro para o CATCH
-        await AuthService.refresh();
-        setUser({ loggedIn: true });
+        const response = await AuthService.refresh(); //Alterado
+        setUser({ loggedIn: true, ...response.data });
       } catch (err) {
         // O erro 401 do console cai aqui.
-        // É essencial setar o usuário como null para sair do estado de espera
-
-        setUser(null);
+        // ✅ SÓ vira null se o erro for 401 (Token inválido/expirado)
+        if (err.response?.status === 401) {
+          setUser(null);
+        } else {
+          // Se for erro de rede/timeout do Render, mantemos null para segurança,
+          // mas o loading como false permitirá que o ProtectedRoute decida.
+          setUser(null);
+        }
       } finally {
         // ESTA LINHA É A MAIS IMPORTANTE:
         // Ela precisa rodar tanto no sucesso quanto no erro para sumir o "Carregando"
@@ -33,7 +38,7 @@ export const AuthProvider = ({ children }) => {
 
   const login = async (username, password) => {
     await AuthService.login(username, password);
-    setUser({ username }); // Atualiza o estado global
+    setUser({ username, loggedIn: true }); // Atualiza o estado global
   };
 
   const logout = async () => {
