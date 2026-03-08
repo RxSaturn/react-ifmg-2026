@@ -19,6 +19,7 @@ export const AuthProvider = ({ children }) => {
       } catch (err) {
         // O erro 401 do console cai aqui.
         // É essencial setar o usuário como null para sair do estado de espera
+        console.log("Problema aqui");
         setUser(null);
       } finally {
         // ESTA LINHA É A MAIS IMPORTANTE:
