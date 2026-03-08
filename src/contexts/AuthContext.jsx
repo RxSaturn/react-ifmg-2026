@@ -17,19 +17,10 @@ export const AuthProvider = ({ children }) => {
         await AuthService.refresh();
         setUser({ loggedIn: true });
       } catch (err) {
-        // ✅ O SEGREDO ESTÁ AQUI:
-        // Só definimos user como null se o backend responder explicitamente 401 ou 403.
-        // Se for erro de rede, timeout ou 502 (Render acordando), NÃO limpamos o user.
-        if (
-          err.response &&
-          (err.response.status === 401 || err.response.status === 403)
-        ) {
-          setUser(null);
-        } else {
-          // Erro de conexão/timeout: mantemos o user como está (null) mas não forçamos
-          // o encerramento se o loading ainda puder ser útil.
-          console.warn("Servidor ocupado ou erro de rede. Mantendo estado.");
-        }
+        // O erro 401 do console cai aqui.
+        // É essencial setar o usuário como null para sair do estado de espera
+
+        setUser(null);
       } finally {
         // ESTA LINHA É A MAIS IMPORTANTE:
         // Ela precisa rodar tanto no sucesso quanto no erro para sumir o "Carregando"
