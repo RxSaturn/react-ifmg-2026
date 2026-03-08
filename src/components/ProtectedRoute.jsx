@@ -4,8 +4,7 @@ import UseAuth from "../hooks/UseAuth";
 const ProtectedRoute = () => {
   const { user, loading } = UseAuth();
   // Enquanto o AuthProvider está tentando dar o "silent refresh" no backend
-  if (loading || user === undefined) {
-    //Alterado
+  if (loading) {
     return (
       <div
         style={{ display: "flex", justifyContent: "center", padding: "20px" }}
