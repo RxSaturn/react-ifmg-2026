@@ -1,7 +1,6 @@
-import { RouterProvider } from "react-router-dom";
 import { AuthProvider } from "./contexts/AuthContext";
-import router from "./routers/router";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import AppInitializer from "./components/AppInitializer";
 
 // Criamos o cliente que gerenciará o cache
 const queryClient = new QueryClient();
@@ -13,7 +12,7 @@ function App() {
     <>
       <QueryClientProvider client={queryClient}>
         <AuthProvider>
-          <RouterProvider router={router} />
+          <AppInitializer />
         </AuthProvider>
       </QueryClientProvider>
     </>
