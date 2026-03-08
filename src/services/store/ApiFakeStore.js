@@ -21,7 +21,7 @@ fakeStoreApi.interceptors.response.use(
     if (!response.data || response.data === "") {
       const customError = new Error("Produto não encontrado");
       customError.status = 404;
-      return null; //Promise.reject(customError);
+      return Promise.reject(customError);
     }
     return response.data;
   },
