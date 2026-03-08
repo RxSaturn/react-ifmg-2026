@@ -13,23 +13,16 @@ export const AuthProvider = ({ children }) => {
   useEffect(() => {
     const checkSession = async () => {
       try {
+        // Tenta o refresh. Se não houver cookie, o axios joga o erro para o CATCH
         await AuthService.refresh();
         setUser({ loggedIn: true });
       } catch (err) {
-        // ✅ AJUSTE: Só desloga se o servidor explicitamente disser 401 ou 403.
-        // Se for erro de rede (Render dormindo) ou outro erro, mantemos o estado anterior.
-        if (
-          err.response &&
-          (err.response.status === 401 || err.response.status === 403)
-        ) {
-          setUser(null);
-        } else {
-          console.warn(
-            "Falha na sessão, mas mantendo estado para evitar logout indevido.",
-          );
-          // Opcional: setUser(null) apenas se for estritamente necessário.
-        }
+        // O erro 401 do console cai aqui.
+        // É essencial setar o usuário como null para sair do estado de espera
+        setUser(null);
       } finally {
+        // ESTA LINHA É A MAIS IMPORTANTE:
+        // Ela precisa rodar tanto no sucesso quanto no erro para sumir o "Carregando"
         setLoading(false);
       }
     };
