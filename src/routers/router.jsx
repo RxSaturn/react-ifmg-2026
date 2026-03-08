@@ -18,7 +18,7 @@ const router = createBrowserRouter([
   },
   {
     path: "*",
-    element: <Navigate to="/products" replace />,
+    element: <Navigate to="/" replace />,
   },
   {
     // O ProtectedRoute age como o "guarda" para todas as rotas filhas
