@@ -4,7 +4,9 @@ import UseAuth from "../hooks/UseAuth";
 const ProtectedRoute = () => {
   const { user, loading } = UseAuth();
   // Enquanto o AuthProvider está tentando dar o "silent refresh" no backend
-  if (loading) {
+  // 1. Enquanto loading for true OU o user for undefined (estado inicial do F5),
+  // o componente para aqui e não executa o <Navigate />.
+  if (loading || user === undefined) {
     return (
       <div
         style={{ display: "flex", justifyContent: "center", padding: "20px" }}
