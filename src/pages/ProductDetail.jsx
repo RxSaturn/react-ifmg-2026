@@ -8,7 +8,7 @@ const ProductDetail = () => {
   const { data: product, isLoading, isError } = UseProductDetail(id);
 
   if (isLoading) return <div>Carregando detalhes do produto...</div>;
-  if (!product) return <div>Erro ao carregar o produto.</div>;
+  if (isError || !product) return <div>Erro ao carregar o produto.</div>;
 
   return (
     <>
