@@ -18,6 +18,10 @@ const router = createBrowserRouter([
     element: <Login />,
   },
   {
+    path: "*",
+    element: <NotFound />,
+  },
+  {
     // O ProtectedRoute age como o "guarda" para todas as rotas filhas
     // Nível 1: Segurança
     element: <ProtectedRoute />,
@@ -26,10 +30,6 @@ const router = createBrowserRouter([
         // Nível 2: Aparência (Layout)
         element: <MainLayout />,
         children: [
-          {
-            path: "*",
-            element: <NotFound />,
-          },
           {
             path: "/products",
             element: <ListProducts />,

@@ -51,6 +51,7 @@ const Login = () => {
             type="text"
             {...register("username", { required: "Informe seu usuário" })}
           />
+          {errors.username && <span>{errors.username.message}</span>}
         </label>
         <br />
 
@@ -61,6 +62,7 @@ const Login = () => {
             type="password"
             {...register("password", { required: "Informe sua senha" })}
           />
+          {errors.password && <span>{errors.password.message}</span>}
         </label>
         <br />
         <br />

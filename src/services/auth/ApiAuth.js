@@ -25,15 +25,21 @@ api.interceptors.response.use(
     const originalRequest = error.config;
     // 1. Verificamos se o erro é 401 e se já não tentamos renovar esse token antes (para evitar loop infinito)
     if (
-      error.response?.status === 401 &&
-      !originalRequest._retry &&
+      error.response?.status === 401 && //O servidor disse "Sua chave de acesso (AccessToken) não vale mais".
+      !originalRequest._retry /*Verifica se já tentamos renovar o token para essa 
+      requisição específica. Isso evita que o app fique em um loop infinito tentando se 
+      logar se o servidor estiver com problemas */ &&
       !originalRequest.url.includes("/auth/") // Bloqueia tentativas automáticas em qualquer rota de auth
+      /**
+       * Ele não tenta renovar o token se o próprio erro veio de uma rota de autenticação (como o login). Se você errou a senha, não faz sentido tentar um "refresh".
+       */
     ) {
-      originalRequest._retry = true;
+      //Se as condições acima forem atendidas, o interceptador faz o seguinte:
+      originalRequest._retry = true; //Ele marca a requisição original com uma "etiqueta" dizendo: "Já tentei consertar isso uma vez"
       try {
         // 2. Chamamos a rota de refresh que criamos no backend
         // Note que usamos a própria instância 'api' ou um axios limpo
-        await api.post("/auth/refresh");
+        await api.post("/auth/refresh"); //o navegador anexa o RefreshToken (o cookie HttpOnly) automaticamente aqui
         // 3. Se o refresh funcionou, o backend enviou um novo cookie de accessToken.
         // Agora repetimos a requisição original que tinha falhado.
         return api(originalRequest);
@@ -41,7 +47,7 @@ api.interceptors.response.use(
         // 4. Se o refresh também falhar (ex: refresh token expirou ou foi revogado)
         // Redirecionamos o usuário para o login ou limpamos o estado
         console.error("Sessão expirada. Redirecionando para login...");
-        // window.location.href = "/login";
+
         return Promise.reject(refreshError);
       }
     }
