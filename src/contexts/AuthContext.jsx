@@ -1,5 +1,6 @@
 import { createContext, useState, useEffect } from "react";
 import AuthService from "../services/auth/AuthService";
+import { useQueryClient } from "@tanstack/react-query";
 
 export const AuthContext = createContext();
 
@@ -42,12 +43,14 @@ export const AuthProvider = ({ children }) => {
     setUser({ username }); // Atualiza o estado global
   };
 
+  const queryClient = useQueryClient();
+
   const logout = async () => {
     try {
       // 1. Limpamos o estado PRIMEIRO.
       // Isso faz o ProtectedRoute redirecionar e desmontar componentes que usam a API.
       setUser(null);
-
+      queryClient.clear();
       // 2. Avisamos o backend (opcional, já que o usuário já "saiu" no front)
       await AuthService.logout();
     } catch (err) {

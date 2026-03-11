@@ -1,10 +1,10 @@
 # Instalar pacotes
 
-## npm install axios react-router-dom
+## npm install axios react-router-dom (cliente http | rotas da aplicação)
 
-## npm install react-hook-form
+## npm install react-hook-form (Forms)
 
-## npm install @tanstack/react-query
+## npm install @tanstack/react-query (cache, sincronização e estados de carregamento)
 
 # Camadas do projeto:
 
