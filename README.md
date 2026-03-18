@@ -15,3 +15,11 @@
 ### 3. Camada de Comunicação (API) -> ApiAuth, ApiStore
 
 ### 4. Camada de Páginas e Dados -> Login.jsx, ListProducts.jsx, ProductDetail.jsx, NotFound.jsx
+
+## CRIE UM ARQUIVO .env na raiz do projeto
+
+### Conteudo:
+
+#### VITE_AUTH_API_URL=https://backend-autenticacao.onrender.com
+
+#### VITE_FAKE_STORE_API_URL=https://fakestoreapi.com/
