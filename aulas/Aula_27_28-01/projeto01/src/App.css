@@ -1,0 +1,17 @@
+.app-layout {
+  display: flex;
+  gap: 2rem;
+  padding: 1rem;
+}
+
+/* Catálogo ocupa mais espaço */
+.products {
+  flex: 3;
+}
+
+/* Carrinho menor, fixo visualmente */
+.cart-area {
+  flex: 1;
+  border-left: 1px solid #ddd;
+  padding-left: 1rem;
+}
