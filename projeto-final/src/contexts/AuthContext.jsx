@@ -54,7 +54,7 @@ export const AuthProvider = ({ children }) => {
       // 2. Avisamos o backend (opcional, já que o usuário já "saiu" no front)
       await AuthService.logout();
     } catch (err) {
-      console.error("Erro ao limpar sessão no servidor");
+      console.error("Erro ao limpar sessão no servidor", err);
     }
   };
 

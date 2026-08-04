@@ -36,6 +36,7 @@ const Login = () => {
       // e o componente será redirecionado pelo bloco acima ou pelo navigate
       navigate("/products");
     } catch (err) {
+      console.error("Falha na autenticação", err);
       alert("Credenciais inválidas");
     }
   };
