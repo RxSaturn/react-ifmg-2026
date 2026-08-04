@@ -16,6 +16,7 @@ Trilha de React com Vite do primeiro componente ao aplicativo com autenticação
 
 - [O que é](#o-que-é)
 - [De onde veio](#de-onde-veio)
+- [Projeto relacionado](#projeto-relacionado)
 - [Como rodar](#como-rodar)
 - [Estrutura](#estrutura)
 - [Trilha das aulas](#trilha-das-aulas)
@@ -57,6 +58,13 @@ do `Aulas_Jan-Mar`: "Fiquem a vontade para clonar ou fazer um fork deste reposit
 
 A tarefa 05, a consolidação dos três repositórios e as correções deste repositório são
 trabalho de Henrique Augusto Fernandes.
+
+## Projeto relacionado
+
+[Trabalho-Final-React](https://github.com/RxSaturn/Trabalho-Final-React) é o trabalho
+final de outra disciplina de React, feito em equipe de três. Ele aplica em um
+aplicativo próprio os mesmos assuntos desta trilha: componentes, props, estado, rotas,
+rota privada, Context API e consumo de API.
 
 ## Como rodar
 
@@ -159,8 +167,11 @@ Aplicativo de catálogo com login. Ele separa as responsabilidades em camadas.
 O cache e os estados de carregamento usam `@tanstack/react-query`. Os formulários usam
 `react-hook-form`. As chamadas HTTP usam `axios`.
 
-<!-- TODO(img): docs/img/projeto-final.gif — gravação de 10s, do login até a lista de produtos carregar -->
-<!-- TODO(img): docs/img/projeto-final-detalhe.png — captura da tela de detalhe de um produto -->
+> [!NOTE]
+> As telas deste projeto pedem uma conta no backend de autenticação, então não há
+> captura aqui. O login responde, mas exige credencial válida. Para ver um aplicativo
+> React completo desta mesma trilha, com telas registradas, veja
+> [Trabalho-Final-React](https://github.com/RxSaturn/Trabalho-Final-React).
 
 ## Tarefa 05
 
