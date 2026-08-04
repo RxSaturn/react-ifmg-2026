@@ -40,15 +40,19 @@ props, estado, formulários, rotas, contexto e consumo de API.
 
 O crédito precisa ficar claro, então aqui está a origem de cada parte.
 
-| Pasta | Origem | Autoria do conteúdo |
-|---|---|---|
-| `aulas/` | [Aulas_Jan-Mar](https://github.com/RxSaturn/Aulas_Jan-Mar) | Mauro Henrique Silva |
-| `projeto-final/` | [Projeto-Aulas-Finais-Fork](https://github.com/RxSaturn/Projeto-Aulas-Finais-Fork) | Mauro Henrique Silva |
-| `tarefas/tarefa-05/` | [REACT_TAREFA_05](https://github.com/RxSaturn/REACT_TAREFA_05) | Henrique Augusto Fernandes |
+| Pasta | Repositório de origem | Situação da origem | Autoria do conteúdo |
+|---|---|---|---|
+| `aulas/` | `Aulas_Jan-Mar` | excluído | Mauro Henrique Silva |
+| `projeto-final/` | `Projeto-Aulas-Finais-Fork` | excluído | Mauro Henrique Silva |
+| `tarefas/tarefa-05/` | `REACT_TAREFA_05` | arquivado e privado | Henrique Augusto Fernandes |
+
+Os três repositórios de origem saíram do ar depois da consolidação. Os nomes ficam sem
+link de propósito. Este repositório guarda o histórico completo dos três, com a autoria
+de cada commit preservada.
 
 O material de aula foi escrito pelo professor **Mauro Henrique Silva**. O direito autoral
-continua dele. A redistribuição aqui segue a permissão que ele deixou no README original:
-"Fiquem a vontade para clonar ou fazer um fork deste repositório".
+continua dele. A redistribuição aqui segue a permissão que ele deixou no README original
+do `Aulas_Jan-Mar`: "Fiquem a vontade para clonar ou fazer um fork deste repositório".
 
 A tarefa 05, a consolidação dos três repositórios e as correções deste repositório são
 trabalho de Henrique Augusto Fernandes.

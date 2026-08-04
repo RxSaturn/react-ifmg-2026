@@ -20,11 +20,15 @@ Interface voltada para a organização de tarefas pessoais ou profissionais.
 
 ## Link do Repositório
 
-[https://github.com/RxSaturn/REACT_TAREFA_05](https://github.com/RxSaturn/REACT_TAREFA_05)
+O repositório original `REACT_TAREFA_05` foi arquivado. O conteúdo vive aqui, em
+[`tarefas/tarefa-05/`](.), dentro do [react-ifmg-2026](https://github.com/RxSaturn/react-ifmg-2026).
 
 ## Histórico de Commits
 
-- 95e9bfb Merge branch 'main' of https://github.com/RxSaturn/REACT_TAREFA_05 2026-01-16
+Os commits abaixo vieram do repositório original. Eles continuam válidos neste
+repositório, porque a consolidação preservou o histórico.
+
+- 95e9bfb Merge branch 'main' 2026-01-16
 - 77170b9 Adicionei o painel de controle (Dashboard) para gerenciamento de tarefas com React. 2026-01-16
 - b33eeac Adicionei a Descrição_Trabalho.md para a TAREFA 05 2026-01-16
 - 07b118b Inicializar a estrutura do projeto React + Vite 2026-01-16
