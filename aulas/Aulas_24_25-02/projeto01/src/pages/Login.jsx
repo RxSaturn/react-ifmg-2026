@@ -15,6 +15,7 @@ export const action = async ({ request }) => {
   try {
     return await authService.login(credentials);
   } catch (error) {
+    console.error("Falha na autenticação", error);
     return { error: "Credenciais inválidas" };
   }
 };

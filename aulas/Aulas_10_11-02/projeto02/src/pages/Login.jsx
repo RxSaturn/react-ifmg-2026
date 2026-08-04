@@ -30,7 +30,8 @@ const Login = () => {
       // Se o login for bem-sucedido, redireciona para a página "/home"
       navigate("/home");
     } catch (error) {
-      // Caso ocorra erro, exibe alerta simples
+      // Caso ocorra erro, exibe alerta simples e guarda o motivo no console
+      console.error("Falha no login", error);
       alert("Falha no login");
     }
   };
