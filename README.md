@@ -40,15 +40,16 @@ props, estado, formulários, rotas, contexto e consumo de API.
 
 O crédito precisa ficar claro, então aqui está a origem de cada parte.
 
-| Pasta | Repositório de origem | Situação da origem | Autoria do conteúdo |
+| Pasta | Origem imediata | Fonte original | Autoria do conteúdo |
 |---|---|---|---|
-| `aulas/` | `Aulas_Jan-Mar` | excluído | Mauro Henrique Silva |
-| `projeto-final/` | `Projeto-Aulas-Finais-Fork` | excluído | Mauro Henrique Silva |
-| `tarefas/tarefa-05/` | `REACT_TAREFA_05` | arquivado e privado | Henrique Augusto Fernandes |
+| `aulas/` | `RxSaturn/Aulas_Jan-Mar`, excluído | não está pública | Mauro Henrique Silva |
+| `projeto-final/` | `RxSaturn/Projeto-Aulas-Finais-Fork`, excluído | [maurohsilva/Projeto-Aulas-Finais-Fork](https://github.com/maurohsilva/Projeto-Aulas-Finais-Fork) | Mauro Henrique Silva |
+| `tarefas/tarefa-05/` | `RxSaturn/REACT_TAREFA_05`, arquivado e privado | — | Henrique Augusto Fernandes |
 
-Os três repositórios de origem saíram do ar depois da consolidação. Os nomes ficam sem
-link de propósito. Este repositório guarda o histórico completo dos três, com a autoria
-de cada commit preservada.
+Os forks que serviram de origem saíram do ar depois da consolidação. O upstream do
+projeto final continua público no perfil do autor e está linkado acima. Este
+repositório guarda o histórico completo dos três, com a autoria de cada commit
+preservada.
 
 O material de aula foi escrito pelo professor **Mauro Henrique Silva**. O direito autoral
 continua dele. A redistribuição aqui segue a permissão que ele deixou no README original
