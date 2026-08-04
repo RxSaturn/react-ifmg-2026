@@ -1,0 +1,21 @@
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+
+  # Apenas os dois projetos ativos. Os 24 projetos de aula ficam de fora
+  # de proposito: eles registram o estado do material na data da aula e
+  # abririam dezenas de pull requests por semana.
+  - package-ecosystem: "npm"
+    directory: "/projeto-final"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+
+  - package-ecosystem: "npm"
+    directory: "/tarefas/tarefa-05/Projeto"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
